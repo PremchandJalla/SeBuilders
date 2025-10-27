@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/SeBuilders/static/css/main.e57e5545.css",
+    "main.js": "/SeBuilders/static/js/main.0f1944c1.js",
+    "static/js/453.311b3dbc.chunk.js": "/SeBuilders/static/js/453.311b3dbc.chunk.js",
+    "index.html": "/SeBuilders/index.html",
+    "main.e57e5545.css.map": "/SeBuilders/static/css/main.e57e5545.css.map",
+    "main.0f1944c1.js.map": "/SeBuilders/static/js/main.0f1944c1.js.map",
+    "453.311b3dbc.chunk.js.map": "/SeBuilders/static/js/453.311b3dbc.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.e57e5545.css",
+    "static/js/main.0f1944c1.js"
+  ]
+}
