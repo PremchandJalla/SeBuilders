@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { FaRocket, FaCheckCircle, FaPhone, FaEnvelope, FaMapMarkerAlt, FaCalculator, FaFileAlt, FaShieldAlt, FaClock } from 'react-icons/fa';
+import { FaRocket, FaCheckCircle, FaPhone, FaEnvelope, FaCalculator, FaFileAlt, FaShieldAlt, FaClock } from 'react-icons/fa';
 import './Quote.css';
 
 // Mock API functions - Replace with real API calls
@@ -63,7 +63,6 @@ const Quote = () => {
     honeypot: '' // Anti-bot honeypot field
   });
   const [verificationErrors, setVerificationErrors] = useState({});
-  const [otpSent, setOtpSent] = useState(false);
   const [resendTimer, setResendTimer] = useState(0);
   const [isProcessing, setIsProcessing] = useState(false);
 
@@ -128,7 +127,7 @@ const Quote = () => {
     }
     
     // Phone validation
-    const phoneRegex = /^[\d\s\-\(\)\+]{10,}$/;
+    const phoneRegex = /^[\d\s\-()+]{10,}$/;
     if (formData.phone && !phoneRegex.test(formData.phone)) {
       newErrors.phone = 'Please enter a valid phone number';
     }
@@ -233,7 +232,6 @@ const Quote = () => {
       honeypot: ''
     });
     setVerificationErrors({});
-    setOtpSent(false);
     setResendTimer(0);
   };
 
@@ -349,7 +347,6 @@ const Quote = () => {
     
     try {
       await sendOtp(verificationData.phone);
-      setOtpSent(true);
       setVerificationState('code_sent');
       setResendTimer(30);
       trackEvent('otp_sent', { phone: verificationData.phone });
@@ -441,7 +438,7 @@ const Quote = () => {
         estimated_value: quote.estimatedRange
       });
     }
-  }, [quote]);
+  }, [quote, verificationState, formData.projectType]);
 
   if (isSubmitted && quote) {
     return (

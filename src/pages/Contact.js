@@ -48,7 +48,7 @@ const Contact = () => {
     }
     
     // Phone validation
-    const phoneRegex = /^[\d\s\-\(\)\+]{10,}$/;
+    const phoneRegex = /^[\d\s\-()+]{10,}$/;
     if (formData.phone && !phoneRegex.test(formData.phone)) {
       newErrors.phone = 'Please enter a valid phone number';
     }

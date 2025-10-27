@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { FaSearch, FaFilter, FaTimes, FaArrowRight, FaMapMarkerAlt, FaCalendarAlt, FaDollarSign } from 'react-icons/fa';
+import { FaSearch, FaFilter, FaTimes, FaArrowRight, FaMapMarkerAlt } from 'react-icons/fa';
 import { projects, serviceTypes } from '../data/projects';
 import './Projects.css';
 
@@ -12,7 +12,7 @@ const Projects = () => {
 
   useEffect(() => {
     filterProjects();
-  }, [searchTerm, selectedType]);
+  }, [searchTerm, selectedType]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const filterProjects = () => {
     let filtered = projects;
